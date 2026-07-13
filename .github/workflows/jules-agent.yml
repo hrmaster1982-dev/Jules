@@ -1,0 +1,22 @@
+name: Jules AI Coder - Test Luồng Thủ Công
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_description:
+        description: 'Nhập yêu cầu công việc cho Jules'
+        required: true
+        default: 'Phân tích cấu trúc thư mục hiện tại và đề xuất tối ưu hóa.'
+
+jobs:
+  jules_task:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Kích hoạt tác nhân Jules
+        uses: google-labs-code/jules-invoke@v1
+        with:
+          prompt: ${{ github.event.inputs.task_description }}
+          jules_api_key: ${{ secrets.JULES_API_KEY }}
